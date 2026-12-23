@@ -37,7 +37,7 @@ const DEVICES: [(&str, &str, bool); 9] = [
     ("rembrandt", "Ryzen 6000 graphics, GFX10.3", false),
     ("phoenix", "Ryzen 7040 graphics, GFX11", false),
     ("strix1", "Ryzen AI 300 graphics, GFX11.5", false),
-    ("renoir", "Ryzen 4000 graphics, GFX9", false),
+    ("renoir", "Ryzen 4000 Renoir Vega iGPU (including Vega 7 / Ryzen 7 Pro 4750U), GFX9 / gfx90c", false),
     ("navi21", "Radeon RX 6800/6900, GFX10.3", true),
     ("navi31", "Radeon RX 7900, GFX11", true),
     ("gfx1201", "Radeon RX 9070, GFX12", true),
@@ -275,6 +275,15 @@ mod tests {
         }
         assert!(DEVICES.iter().any(|&(_, _, discrete)| discrete));
         assert!(DEVICES.iter().any(|&(_, _, discrete)| !discrete));
+    }
+
+    #[test]
+    fn renoir_fixture_targets_the_ryzen_4000_vega_igpu() {
+        assert!(DEVICES.contains(&(
+            "renoir",
+            "Ryzen 4000 Renoir Vega iGPU (including Vega 7 / Ryzen 7 Pro 4750U), GFX9 / gfx90c",
+            false,
+        )));
     }
 
     #[test]
